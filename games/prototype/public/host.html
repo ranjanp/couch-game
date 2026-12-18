@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Phone Arena</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d14; color: #e8e8f0; font-family: system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    header { padding: 8px 16px; font-size: 20px; text-align: center; }
+    #url { font-size: 28px; color: #ffd43b; }
+    #scores span { margin-left: 18px; font-weight: 700; }
+    canvas { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <header>Join on your phone: <b id="url">connecting…</b><span id="scores"></span></header>
+  <canvas id="game" width="960" height="540"></canvas>
+  <script src="/games/prototype/host.js"></script>
+</body>
+</html>

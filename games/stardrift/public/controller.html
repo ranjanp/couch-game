@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#070516">
+  <title>Stardrift Flight Stick</title>
+  <link rel="stylesheet" href="/shared/controller-base.css">
+  <link rel="stylesheet" href="/games/stardrift/controller.css">
+</head>
+<body>
+  <main id="view-join" class="view hidden">
+    <div class="join-card">
+      <div class="brand">🚀 STARDRIFT</div>
+      <p id="join-error" class="error-msg hidden"></p>
+      <label class="field-label" for="code-input">ENTER 4-LETTER SECTOR CODE</label>
+      <input id="code-input" class="code-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+      <button id="btn-join-room" class="primary-btn">JOIN SQUADRON</button>
+    </div>
+  </main>
+
+  <main id="view-connecting" class="view">
+    <div class="join-card">
+      <div class="brand">🚀 STARDRIFT</div>
+      <div id="connect-msg" class="connect-msg">Linking orbital transponder…</div>
+    </div>
+  </main>
+
+  <main id="view-lobby" class="view hidden">
+    <div class="lobby-bar">
+      <div class="lobby-bar-left">
+        <span class="brand-sm">🚀 HANGAR</span>
+        <span id="lobby-room-tag" class="room-tag">----</span>
+      </div>
+      <button id="btn-practice" class="mini-btn">✨ Flight Test</button>
+    </div>
+
+    <div class="lobby-content">
+      <div class="custom-card">
+        <div id="ship-preview" class="ship-preview"></div>
+        <input id="name-input" class="name-input" maxlength="10" autocomplete="off" spellcheck="false" placeholder="CALLSIGN">
+        <div class="picker-row">
+          <button id="ship-prev" class="arrow-btn" aria-label="Previous starfighter">◀</button>
+          <div class="ship-info">
+            <div id="ship-name" class="ship-name">Viper Mk-IV</div>
+            <div id="ship-desc" class="ship-desc">Classic agile starfighter</div>
+          </div>
+          <button id="ship-next" class="arrow-btn" aria-label="Next starfighter">▶</button>
+        </div>
+        <div id="color-swatches" class="swatches"></div>
+      </div>
+
+      <div class="lobby-controls">
+        <button id="btn-ready" class="ready-btn">TAP WHEN READY</button>
+
+        <div id="vip-panel" class="vip-panel hidden">
+          <div class="vip-title">👑 SQUADRON LEADER REMOTE</div>
+          <div class="vip-row">
+            <button id="vip-mode" class="vip-btn">Mode: Dogfight</button>
+            <button id="vip-sector" class="vip-btn">Sector: Rotate All</button>
+          </div>
+          <div class="vip-row">
+            <button id="vip-add-bot" class="vip-btn">🤖 + Wingman</button>
+            <button id="vip-rem-bot" class="vip-btn">− Wingman</button>
+          </div>
+          <button id="vip-start" class="primary-btn">LAUNCH MISSION</button>
+        </div>
+
+        <div id="match-end-note" class="match-end-note hidden">
+          Mission complete! View debrief &amp; squadron honors on the big screen!
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-pad" class="view pad-view hidden">
+    <header class="flight-hud">
+      <div class="hud-left">
+        <span id="pad-swatch" class="hud-swatch"></span>
+        <span id="pad-name" class="hud-name">ORION</span>
+        <span id="pad-score" class="hud-score">0</span>
+      </div>
+
+      <div id="hull-status" class="hull-status">
+        <span id="hull-text">HULL ONLINE</span>
+        <div id="eject-bar-wrap" class="eject-bar-wrap hidden">
+          <div id="eject-bar-fill" class="eject-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <span id="weapon-pill" class="weapon-pill">PLASMA</span>
+        <button id="btn-back-hangar" class="mini-btn hidden">⚙️</button>
+        <button id="btn-pad-fs" class="mini-btn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <div class="flight-body">
+      <div id="stick-zone" class="stick-zone">
+        <div class="stick-hint">FLY &amp; AIM</div>
+        <div id="stick-base" class="stick-base"></div>
+        <div id="stick-knob" class="stick-knob"></div>
+      </div>
+
+      <div class="controls-zone">
+        <button id="btn-dash" class="act-btn dash-btn" type="button">
+          <span class="act-label">PHASE DASH</span>
+          <span class="act-sub">DEFLECT BOLTS</span>
+        </button>
+
+        <button id="btn-fire" class="act-btn fire-btn" type="button">
+          <span id="fire-icon" class="fire-icon">✦</span>
+          <span id="fire-label" class="act-label">FIRE</span>
+          <span id="fire-sub" class="act-sub">PLASMA CANNON</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="dead-overlay" class="dead-overlay hidden">
+      <div class="dead-card">
+        <div class="dead-title">☄️ SIGNAL LOST</div>
+        <div class="dead-sub">Tap to broadcast reactions onto the sector!</div>
+        <div id="reaction-row" class="reaction-row"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/games/stardrift/controller/controller.js"></script>
+</body>
+</html>

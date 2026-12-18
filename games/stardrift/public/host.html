@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STARDRIFT · Orbital Space Arena</title>
+  <link rel="stylesheet" href="/shared/host-base.css">
+  <link rel="stylesheet" href="/games/stardrift/host.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <header id="hud">
+      <div class="hud-left">
+        <span class="brand-mini">🚀 STARDRIFT</span>
+        <button id="hud-join-pill" class="pill-btn" title="Show QR Code to join">
+          <span class="dot"></span>
+          <span id="hud-url">connecting…</span>
+        </button>
+      </div>
+
+      <div id="hud-scores" class="hud-center"></div>
+
+      <div class="hud-right">
+        <span id="hud-timer" class="timer-pill hidden">60s</span>
+        <button id="btn-music" class="icon-btn" title="Toggle Space Synth">🎵</button>
+        <button id="btn-mute" class="icon-btn" title="Mute All Sound">🔊</button>
+        <button id="btn-fullscreen" class="icon-btn" title="Fullscreen">⛶</button>
+        <button id="btn-lobby" class="pill-btn hidden" title="Return to Hangar">Hangar</button>
+      </div>
+    </header>
+
+    <!-- Boss HP Bar (shown in Co-Op Titan Raid mode) -->
+    <div id="boss-bar" class="boss-bar hidden">
+      <div class="boss-label">
+        <span id="boss-title">☠️ DREADNOUGHT TITAN · PHASE 1</span>
+        <span id="boss-lives">SQUAD REVIVES: ∞</span>
+      </div>
+      <div class="boss-track">
+        <div id="boss-fill" class="boss-fill"></div>
+      </div>
+    </div>
+
+    <!-- Lobby Overlay (floats over the live zero-G warm-up sector!) -->
+    <section id="lobby-overlay" class="overlay">
+      <div class="lobby-shell">
+        <div class="lobby-header">
+          <div class="logo-wrap">
+            <h1>STARDRIFT</h1>
+            <p class="tagline">Zero-G Orbital Dogfights · Pilot Ejection · Co-Op Boss Raids</p>
+          </div>
+          <div class="live-hint">✨ Sector is LIVE — tap “Flight Test” on your phone while squad joins!</div>
+        </div>
+
+        <div class="lobby-grid">
+          <div class="panel join-panel">
+            <div class="panel-label">SCAN OR OPEN ON YOUR PHONE</div>
+            <div class="qr-row">
+              <div id="qr-box" class="qr-box" aria-label="QR code to join room"></div>
+              <div class="join-details">
+                <div id="room-code" class="room-code">----</div>
+                <div id="room-url" class="room-url">Connecting…</div>
+                <div class="join-tip">Same Wi-Fi · Up to 8 phones<br>360° thrusters · Dash-Deflect · Survive Ejection!</div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button id="btn-kb-player" class="sec-btn">⌨️ Add Keyboard Pilot</button>
+              <div class="bot-controls">
+                <button id="btn-add-bot" class="sec-btn">🤖 + Wingman</button>
+                <button id="btn-rem-bot" class="sec-btn">− Wingman</button>
+              </div>
+            </div>
+            <div id="kb-hint" class="kb-hint hidden">
+              Keyboard: <b>WASD / Arrows</b> Fly &amp; Aim · <b>Space / X</b> Fire Plasma · <b>Shift / C</b> Phase Dash-Deflect
+            </div>
+          </div>
+
+          <div class="panel setup-panel">
+            <div class="setup-section">
+              <div class="panel-label">MISSION MODE</div>
+              <div id="mode-pills" class="choice-row"></div>
+              <div id="mode-desc" class="mode-desc"></div>
+            </div>
+
+            <div id="sector-section" class="setup-section">
+              <div class="panel-label">SPACE SECTOR</div>
+              <div id="sector-pills" class="choice-row wrap"></div>
+            </div>
+
+            <div class="setup-section">
+              <div class="panel-label">SQUADRON (<span id="player-count">0</span>/8)</div>
+              <div id="roster-list" class="roster-list"></div>
+            </div>
+
+            <button id="btn-start" class="start-btn">LAUNCH MISSION</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="qr-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="panel-label">JOIN THIS SECTOR</div>
+        <div id="modal-qr" class="qr-box lg"></div>
+        <div id="modal-url" class="room-url"></div>
+        <button id="btn-close-qr" class="sec-btn">Close</button>
+      </div>
+    </div>
+
+    <section id="podium-overlay" class="overlay hidden">
+      <div class="podium-shell">
+        <div class="champion-banner">
+          <div id="champ-crown" class="champ-crown">👑</div>
+          <div id="champ-sub" class="champ-sub">SECTOR ACE</div>
+          <h2 id="champ-name">PILOT</h2>
+        </div>
+
+        <div class="podium-grid">
+          <div class="panel">
+            <div class="panel-label">MISSION DEBRIEF</div>
+            <div id="standings-list" class="standings-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-label">SQUADRON HONORS</div>
+            <div id="awards-list" class="awards-list"></div>
+          </div>
+        </div>
+
+        <div class="podium-actions">
+          <button id="btn-rematch" class="start-btn">LAUNCH AGAIN</button>
+          <button id="btn-podium-lobby" class="sec-btn lg-btn">CHANGE MISSION / SECTOR</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/games/stardrift/host/main.js"></script>
+</body>
+</html>

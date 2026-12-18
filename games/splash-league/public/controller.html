@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#29c9ce">
+  <title>Splash League | Controller</title>
+  <link rel="icon" href="/games/splash-league/logo.svg">
+  <link rel="stylesheet" href="/shared/controller-base.css">
+  <link rel="stylesheet" href="/games/splash-league/shared/style.css">
+  <link rel="stylesheet" href="/games/splash-league/controller.css">
+</head>
+<body>
+  <section class="view" id="view-join">
+    <img class="join-logo" src="/games/splash-league/logo.svg" alt="Splash League">
+    <div class="paper join-form">
+      <label class="caption" for="code">Room code</label>
+      <input id="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="4" spellcheck="false" placeholder="ABCD">
+      <p id="error" role="alert" class="hidden"></p>
+      <button id="join" class="cta" data-icon="play">Join pool</button>
+    </div>
+  </section>
+  <section id="view-connecting" class="view hidden">
+    <div id="connecting-icon"></div><div id="connecting" role="status"></div>
+  </section>
+  <section id="view-lobby" class="view hidden">
+    <header class="phone-bar">
+      <img src="/games/splash-league/logo.svg" alt="Splash League">
+      <span class="phone-code" id="phone-room"></span>
+      <button class="round fullscreen" data-icon="maximize" title="Full screen" aria-label="Full screen"></button>
+    </header>
+    <div class="phone-grid">
+      <div class="locker">
+        <div class="picker">
+          <button id="prev-look" class="round" data-icon="chevron-left" title="Previous swimmer" aria-label="Previous swimmer"></button>
+          <div id="preview"></div>
+          <button id="next-look" class="round" data-icon="chevron-right" title="Next swimmer" aria-label="Next swimmer"></button>
+        </div>
+        <label class="name-field" data-icon="pencil">
+          <input id="name" autocomplete="off" autocapitalize="characters" maxlength="9" spellcheck="false" aria-label="Swimmer name">
+        </label>
+        <div id="colors" class="swatches" role="group" aria-label="Float color"></div>
+        <div class="locker-actions">
+          <button class="control" id="practice" data-icon="move">Practice</button>
+          <button class="control" id="ready" data-icon="check" aria-pressed="false">Ready</button>
+        </div>
+      </div>
+      <section id="remote" class="paper hidden" aria-label="Host remote">
+        <div class="caption"><span id="vip-title">Host remote</span><small id="people"></small></div>
+        <div id="modes" role="group" aria-label="Game mode"></div>
+        <div class="stepper">
+          <button id="prev-pool" class="round" data-icon="chevron-left" title="Previous pool" aria-label="Previous pool"></button>
+          <span id="pool-choice" data-icon="waves"><span id="location"></span></span>
+          <button id="next-pool" class="round" data-icon="chevron-right" title="Next pool" aria-label="Next pool"></button>
+        </div>
+        <div class="stepper">
+          <button id="remove" class="round" data-icon="minus" title="Remove bot" aria-label="Remove bot"></button>
+          <span data-icon="bot">Bots <output id="bots">0</output></span>
+          <button id="add" class="round" data-icon="plus" title="Add bot" aria-label="Add bot"></button>
+        </div>
+        <button id="start" class="cta" data-icon="play">Start match</button>
+      </section>
+      <div id="waiting" class="paper hidden">
+        <span id="waiting-icon"></span><strong id="waiting-mode"></strong><span id="waiting-pool"></span>
+        <div id="waiting-cheers" class="reaction-row"></div>
+      </div>
+    </div>
+  </section>
+  <section id="view-pad" class="view pad-view hidden">
+    <header class="pad-bar">
+      <div id="identity"><span id="headshot"></span><div><strong id="pad-name"></strong><div id="side"></div></div></div>
+      <div id="pad-score"></div>
+      <div id="pad-tools">
+        <button class="round hidden" id="back" data-icon="arrow-left" title="Back to lobby" aria-label="Back to lobby"></button>
+        <button class="round hidden" id="pause" data-icon="pause" title="Pause" aria-label="Pause"></button>
+        <button class="round fullscreen" data-icon="maximize" title="Full screen" aria-label="Full screen"></button>
+      </div>
+    </header>
+    <div id="pad-info"><div id="portrait"></div><span id="clock"></span><strong id="status"></strong></div>
+    <div id="controls">
+      <div id="stick" class="stick-zone" aria-label="Swim">
+        <div id="rest" data-icon="move"></div>
+        <div id="base" class="stick-base"></div><div id="knob" class="stick-knob"></div>
+      </div>
+      <div class="buttons">
+        <button id="dash" class="act-btn"><span data-icon="zap"><b id="dash-label">Dash</b></span></button>
+        <button id="action" class="act-btn"><span id="action-content"></span></button>
+      </div>
+    </div>
+    <div id="intermission" class="dead-overlay hidden">
+      <div class="paper end-panel">
+        <div id="end-art"></div>
+        <h2 id="end-title"></h2>
+        <div id="cheers" class="reaction-row"></div>
+        <div id="end-remote" class="hidden">
+          <button class="control" id="lobby" data-icon="house">Lobby</button>
+          <button class="cta" id="again"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="/games/splash-league/controller/controller.js"></script>
+</body>
+</html>

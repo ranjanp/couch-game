@@ -1,0 +1,13 @@
+{
+  "id": "apex-overdrive",
+  "name": "Apex Overdrive",
+  "order": 2,
+  "icon": "🏁",
+  "genre": "Arcade Drift Racing & Sumo",
+  "description": "Top-down drift racing with 3-tier turbo powerslides, jump ramps, power-ups, Knockout eliminations, and Skyline Sumo demolition.",
+  "accent": "#00e5ff",
+  "accent2": "#ff4db8",
+  "maxPlayers": 8,
+  "playersLabel": "1–8 Drivers + AI",
+  "tags": ["3-Tier Drifting", "4 Circuits", "Skyline Sumo", "6 Car Models"]
+}

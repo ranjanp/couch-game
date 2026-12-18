@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 300" stroke-linejoin="round" stroke-linecap="round">
+  <title>Splash League</title>
+  <defs>
+    <linearGradient id="foam" x2="0" y2="1">
+      <stop offset=".72" stop-color="#fffef6"/><stop offset=".73" stop-color="#d1faff"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop offset=".2" stop-color="#fff580"/><stop offset=".21" stop-color="#ffe142"/>
+      <stop offset=".76" stop-color="#ffda34"/><stop offset=".77" stop-color="#ffb42a"/>
+    </linearGradient>
+    <path id="s" d="M78 10Q63 -2 40 -2C12 -2 -1 11 0 32Q1 54 33 61C53 66 50 78 35 76Q21 75 9 64L-2 89Q13 104 41 103C68 102 81 90 80 68Q79 45 47 38C27 33 28 23 44 24Q56 25 68 34Z"/>
+    <path id="p" fill-rule="evenodd" d="M1 100V1Q27 -2 49 0Q85 3 84 39Q82 74 34 73L35 100ZM33 25V48Q54 49 53 36Q53 24 33 25Z"/>
+    <path id="l" d="M0 2L34 -1V71L74 68L73 100H1Z"/>
+    <path id="a" fill-rule="evenodd" d="M-3 100L20 1L69 -1L95 99L61 101L57 84H34L31 100ZM37 60H54L45 21Z"/>
+    <path id="h" d="M0 0L33 -1L32 35H53L52 0L85 1L84 100L52 102V65L32 66V100L0 99Z"/>
+    <path id="e" d="M0 0H73L72 26H31V38L65 37V61H31V74L75 73L73 100H0Z"/>
+    <path id="g" d="M84 13Q71 -2 48 -2Q0 -1 0 52Q0 102 45 102Q72 102 86 89V44H44V65H58V75Q34 82 33 51Q33 29 49 28Q61 27 67 36Z"/>
+    <path id="u" d="M0 1L33 0V60Q33 74 44 74Q55 74 55 60V1L87 0V62Q87 103 43 103Q0 103 0 64Z"/>
+    <g id="splash" transform="translate(76 39) skewX(-7) scale(1.05 1.1)">
+      <use xlink:href="#s" transform="translate(0 14) rotate(-7 40 50)"/>
+      <use xlink:href="#p" transform="translate(89 4) rotate(-3 40 50)"/>
+      <use xlink:href="#l" transform="translate(179 -2) rotate(-2 40 50)"/>
+      <use xlink:href="#a" transform="translate(258 -5)"/>
+      <use xlink:href="#s" transform="translate(358 -2) rotate(4 40 50)"/>
+      <use xlink:href="#h" transform="translate(448 8) rotate(7 40 50)"/>
+    </g>
+    <g id="league" transform="translate(115 161) skewX(-8) scale(.88 .86)">
+      <use xlink:href="#l"/><use xlink:href="#e" x="81"/>
+      <use xlink:href="#a" x="164"/><use xlink:href="#g" x="265"/>
+      <use xlink:href="#u" x="358"/><use xlink:href="#e" x="453"/>
+    </g>
+    <g id="words"><use xlink:href="#splash"/><use xlink:href="#league"/></g>
+    <g id="spray" stroke="#073750" stroke-width="6">
+      <path fill="#f9ffff" d="M144 247Q62 250 43 223Q38 215 62 216C-24 157 30 134 76 191Q51 142 97 163Z"/>
+      <path fill="#44daff" stroke="none" d="M149 245Q71 240 60 225L91 231Q34 189 40 180Q47 173 101 219L92 186Z"/>
+      <path fill="#fbffff" d="M30 217Q7 201 7 216Q9 228 30 217Z"/>
+    </g>
+    <path id="star" stroke="#072e48" stroke-width="5" fill="#ffe235" d="M0 -24L7 -7L24 0L7 7L0 24L-7 7L-24 0L-7 -7Z"/>
+  </defs>
+  <g transform="rotate(-4 340 145)">
+    <use xlink:href="#spray"/><use xlink:href="#spray" transform="translate(680 0) scale(-1 1)"/>
+    <path fill="#ff6454" stroke="#082f46" stroke-width="9" d="M109 225Q370 269 580 215L535 251L553 260Q401 291 126 257L146 246Z"/>
+    <g fill="#082f46" stroke="#082f46" stroke-width="27">
+      <use xlink:href="#words" y="10"/><use xlink:href="#words"/>
+    </g>
+    <use xlink:href="#splash" y="7" stroke="#082f46" stroke-width="9" fill="#0bb6de"/>
+    <use xlink:href="#splash" stroke="#082f46" stroke-width="6" paint-order="stroke" fill="url(#foam)"/>
+    <use xlink:href="#league" y="7" stroke="#082f46" stroke-width="9" fill="#f06c24"/>
+    <use xlink:href="#league" stroke="#082f46" stroke-width="6" paint-order="stroke" fill="url(#sun)"/>
+    <use xlink:href="#star" transform="translate(61 44) rotate(-14) scale(.82)"/>
+    <use xlink:href="#star" transform="translate(639 73) rotate(10) scale(.77)"/>
+    <path d="M223 15L211 6M241 12L238 2M470 12L478 0" stroke="white" stroke-width="7"/>
+  </g>
+</svg>

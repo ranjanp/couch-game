@@ -1,0 +1,13 @@
+{
+  "id": "emberfall",
+  "name": "Emberfall",
+  "order": 1,
+  "icon": "🔥",
+  "genre": "Archery Arena Brawler",
+  "description": "TowerFall-inspired wrap-around archery duels with dash-catching, special arrows, 5 atmospheric arenas, and 3 game modes.",
+  "accent": "#ffd43b",
+  "accent2": "#ff7a29",
+  "maxPlayers": 8,
+  "playersLabel": "1–8 Players + AI",
+  "tags": ["Dash-Catch", "5 Arenas", "3 Modes", "Special Arrows"]
+}

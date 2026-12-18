@@ -1,0 +1,167 @@
+/* Apex Overdrive cockpit theme overrides, steering paddles & telemetry HUD */
+
+:root {
+  --accent: #00e5ff;
+  --accent-light: #d6fbff;
+  --accent-glow: rgba(0, 229, 255, 0.45);
+  --ui-accent: #00e5ff;
+  --ui-cta-grad: linear-gradient(135deg, #5ef6ff 0%, #00e5ff 45%, #ff4db8 100%);
+  --ui-cta-text: #07121e;
+  --ui-join-bg: radial-gradient(circle at 50% 25%, #162147 0%, #070a16 100%);
+  --ui-title-style: italic;
+}
+
+.car-preview {
+  width: 132px;
+  height: 76px;
+}
+
+.car-preview svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.model-info { text-align: center; }
+.model-name { font-size: 14px; font-weight: 900; color: var(--accent-light); }
+.model-desc { font-size: 11px; color: rgba(215, 228, 255, 0.65); }
+
+.cockpit-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(7, 10, 22, 0.85);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 50%, rgba(255, 255, 255, 0.12));
+  flex-shrink: 0;
+}
+
+.hud-left, .hud-right { display: flex; align-items: center; gap: 8px; }
+
+.rank-badge {
+  font: 900 18px/1 system-ui, sans-serif;
+  font-style: italic;
+  color: #08121e;
+  background: linear-gradient(135deg, #ffe270, #ffbe0b);
+  padding: 5px 10px;
+  border-radius: 9px;
+  min-width: 48px;
+  text-align: center;
+}
+
+.driver-meta { display: flex; flex-direction: column; gap: 2px; }
+.driver-name { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; color: var(--accent-light); }
+.driver-lap { font-size: 11px; font-weight: 800; color: rgba(215, 230, 255, 0.78); }
+
+.speed-cluster { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 115px; }
+.speed-readout { font: 900 16px/1 system-ui, sans-serif; font-style: italic; color: #ffffff; }
+.speed-readout small { font-size: 9px; color: #00e5ff; letter-spacing: 0.08em; }
+.rpm-bar { width: 112px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.rpm-fill { height: 100%; width: 10%; border-radius: 999px; background: linear-gradient(90deg, #00e5ff, #ffbe0b, #ff4db8); transition: width 0.09s linear; }
+
+.cockpit-body { flex: 1; display: flex; min-height: 0; gap: 10px; padding: 12px; }
+.steer-deck { flex: 1.1; position: relative; display: flex; touch-action: none; }
+
+.arcade-paddles {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  border-radius: 22px;
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.16));
+  background: rgba(14, 19, 38, 0.72);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.steer-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.08s ease;
+  pointer-events: none;
+}
+
+.steer-half.active {
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+  box-shadow: inset 0 0 32px var(--accent-glow);
+}
+
+.steer-divider { width: 2px; background: rgba(255, 255, 255, 0.12); pointer-events: none; }
+.steer-arrow { font-size: 40px; line-height: 1; color: rgba(255, 255, 255, 0.78); }
+.steer-half.active .steer-arrow { color: #ffffff; transform: scale(1.16); }
+.steer-lbl { font: 900 12px/1 system-ui, sans-serif; letter-spacing: 0.14em; color: rgba(220, 232, 255, 0.55); }
+
+.stick-zone {
+  flex: 1;
+  border-radius: 22px;
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  background: rgba(12, 16, 34, 0.55);
+}
+
+.stick-hint { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.28); pointer-events: none; }
+
+.pedal-deck { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; }
+.top-pedals { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+
+.act-btn { border-radius: 50%; border-width: 3px; }
+.act-label { font-style: italic; }
+
+.item-btn {
+  width: min(128px, 38vw);
+  height: min(128px, 36vh);
+  max-height: 136px;
+  background: radial-gradient(circle at 35% 30%, rgba(199, 109, 255, 0.5), rgba(90, 28, 160, 0.45));
+  border-color: #c76dff;
+  box-shadow: 0 0 24px rgba(199, 109, 255, 0.45);
+}
+
+.item-btn.empty { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.16); box-shadow: none; opacity: 0.55; }
+.item-icon { font-size: 32px; line-height: 1; }
+
+.drift-btn {
+  width: min(154px, 44vw);
+  height: min(154px, 42vh);
+  max-height: 162px;
+  background: radial-gradient(circle at 35% 30%, rgba(0, 229, 255, 0.52), rgba(14, 92, 138, 0.5));
+  border-color: rgba(0, 229, 255, 0.85);
+  box-shadow: 0 6px 26px rgba(0, 229, 255, 0.34);
+}
+
+.drift-btn.tier-1 { border-color: #00f0ff; box-shadow: 0 0 34px rgba(0, 240, 255, 0.85), inset 0 0 22px rgba(0, 240, 255, 0.45); }
+.drift-btn.tier-2 {
+  border-color: #ffbe0b;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 190, 11, 0.65), rgba(168, 92, 0, 0.55));
+  box-shadow: 0 0 38px rgba(255, 190, 11, 0.9), inset 0 0 24px rgba(255, 230, 120, 0.5);
+}
+.drift-btn.tier-3 {
+  border-color: #ff4db8;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 77, 184, 0.75), rgba(160, 16, 110, 0.6));
+  box-shadow: 0 0 44px rgba(255, 77, 184, 0.98), inset 0 0 28px rgba(255, 210, 245, 0.65);
+}
+
+.brake-btn {
+  width: min(240px, 85%);
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 77, 90, 0.45);
+  background: rgba(255, 46, 85, 0.16);
+  color: #ffb8c4;
+  font: 900 12px/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.brake-btn.down { background: rgba(255, 46, 85, 0.55); color: #ffffff; transform: scale(0.96); }
+
+@media (orientation: portrait) {
+  .cockpit-body { flex-direction: column-reverse; }
+  .steer-deck { flex: 1.05; }
+  .pedal-deck { flex: 0.95; }
+  .item-btn { width: 110px; height: 110px; }
+  .drift-btn { width: 128px; height: 128px; }
+}

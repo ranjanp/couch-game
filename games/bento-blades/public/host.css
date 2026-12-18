@@ -1,0 +1,156 @@
+/* Warm Japanese Bistro Lacquerware & Yuzu-Crimson Theme for Bento Blades Host */
+
+:root {
+  --theme-bg: #181113;
+  --theme-bg-radial: #2f1e1e;
+  --theme-panel-bg: rgba(26, 18, 21, 0.88);
+  --theme-panel-border: rgba(255, 208, 130, 0.22);
+  --theme-accent: #ffc83d;
+  --theme-accent-2: #ff5a6e;
+  --theme-accent-soft: rgba(255, 90, 110, 0.26);
+  --theme-accent-glow: rgba(255, 90, 110, 0.42);
+  --theme-btn-text: #1c1012;
+  --theme-logo-grad: linear-gradient(180deg, #fff6dc 0%, #ffc83d 48%, #ff5a6e 100%);
+  --theme-cta-grad: linear-gradient(135deg, #ffe074 0%, #ff9b42 48%, #ff5a6e 100%);
+  --theme-title-style: normal;
+  --theme-hint-bg: rgba(34, 54, 38, 0.82);
+  --theme-hint-border: rgba(78, 245, 163, 0.4);
+  --theme-hint-color: #aefad3;
+  --theme-kb-bg: rgba(255, 200, 61, 0.12);
+  --theme-kb-border: rgba(255, 200, 61, 0.34);
+  --theme-kb-color: #ffe8a8;
+}
+
+.hud-scores {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(24, 16, 19, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  font-size: 12.5px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+
+.score-pill.dead {
+  opacity: 0.42;
+  filter: grayscale(0.5);
+}
+
+.score-pill.crown {
+  box-shadow: 0 0 14px rgba(255, 200, 61, 0.55);
+  border-color: #ffc83d !important;
+}
+
+.score-pill .swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.score-pill .pts {
+  color: #ffc83d;
+  font-weight: 900;
+}
+
+.hud-timer {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 90, 110, 0.22);
+  border: 1.5px solid rgba(255, 200, 61, 0.55);
+  color: #fff6dc;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* Boss HP Bar */
+.boss-bar {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  width: min(460px, 78vw);
+  background: rgba(24, 14, 18, 0.86);
+  border: 1.5px solid rgba(255, 90, 110, 0.55);
+  border-radius: 14px;
+  padding: 7px 14px 9px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.boss-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #ffc83d;
+  margin-bottom: 5px;
+}
+
+.boss-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.boss-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4757 0%, #ff8b3d 65%, #ffc83d 100%);
+  transition: width 0.12s ease;
+}
+
+/* Podium & Pause refinements */
+.podium-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.standing-avatar {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffc83d;
+}
+
+.pause-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.award-who {
+  font-size: 15px;
+  font-weight: 900;
+  margin-top: 1px;
+}
+
+.award-detail {
+  font-size: 12px;
+  color: rgba(235, 232, 240, 0.72);
+}

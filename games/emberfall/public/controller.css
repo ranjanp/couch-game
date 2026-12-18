@@ -1,0 +1,193 @@
+/* Emberfall archery pad & quiver HUD styles */
+
+.avatar-preview {
+  width: 82px;
+  height: 82px;
+}
+
+.avatar-preview svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hat-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-light);
+}
+
+.pad-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(7, 9, 18, 0.72);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.1));
+  flex-shrink: 0;
+}
+
+.pad-hud-left, .pad-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.hud-name {
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.hud-score {
+  font-weight: 900;
+  font-size: 14px;
+  color: #ffd43b;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 212, 59, 0.14);
+}
+
+.hud-badges {
+  font-size: 14px;
+}
+
+.pad-quiver {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+}
+
+.quiver-pip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+}
+
+.quiver-pip.next {
+  transform: scale(1.12);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+.quiver-empty {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 120, 120, 0.85);
+}
+
+.pad-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+.stick-zone {
+  flex: 1.05;
+}
+
+.stick-hint {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-zone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 18px 8px;
+}
+
+.primary-acts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.dash-btn {
+  width: min(240px, 78%);
+  height: 58px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(160, 95, 255, 0.36), rgba(40, 210, 240, 0.32));
+  border-color: rgba(140, 220, 255, 0.65);
+  box-shadow: 0 0 18px rgba(130, 140, 255, 0.28);
+}
+
+.dash-btn.cooldown {
+  opacity: 0.42;
+  filter: grayscale(0.5);
+  box-shadow: none;
+}
+
+.shoot-btn, .jump-btn {
+  width: min(142px, 44vw);
+  height: min(142px, 38vh);
+  max-height: 148px;
+  border-radius: 50%;
+}
+
+.shoot-btn {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 165, 55, 0.55), rgba(220, 50, 40, 0.45));
+  border-color: rgba(255, 175, 70, 0.85);
+  box-shadow: 0 6px 24px rgba(255, 95, 45, 0.32);
+}
+
+.jump-btn {
+  background: radial-gradient(circle at 35% 30%, rgba(70, 235, 175, 0.52), rgba(20, 145, 115, 0.45));
+  border-color: rgba(90, 245, 185, 0.82);
+  box-shadow: 0 6px 24px rgba(45, 225, 150, 0.28);
+  transform: translateY(-10px);
+}
+
+.jump-btn.down {
+  transform: translateY(-10px) scale(0.92);
+}
+
+.shoot-btn.down {
+  box-shadow: 0 0 34px rgba(255, 212, 59, 0.85), inset 0 0 22px rgba(255, 240, 170, 0.55);
+  border-color: #fff3b0;
+}
+
+@media (orientation: portrait) {
+  .pad-body { flex-direction: column-reverse; }
+  .stick-zone { flex: 1.1; }
+  .action-zone { flex: 0.9; padding: 10px 16px; }
+  .shoot-btn, .jump-btn { width: 118px; height: 118px; }
+  .jump-btn { transform: none; }
+  .jump-btn.down { transform: scale(0.92); }
+}

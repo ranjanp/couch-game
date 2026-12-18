@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b0e1c">
+  <title>Emberfall Controller</title>
+  <link rel="stylesheet" href="/shared/controller-base.css">
+  <link rel="stylesheet" href="/games/emberfall/controller.css">
+</head>
+<body>
+  <main id="view-join" class="view hidden">
+    <div class="join-card">
+      <div class="brand">🔥 EMBERFALL</div>
+      <p id="join-error" class="error-msg hidden"></p>
+      <label class="field-label" for="code-input">ENTER 4-LETTER ROOM CODE</label>
+      <input id="code-input" class="code-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+      <button id="btn-join-room" class="primary-btn">JOIN ARENA</button>
+    </div>
+  </main>
+
+  <main id="view-connecting" class="view">
+    <div class="join-card">
+      <div class="brand">🔥 EMBERFALL</div>
+      <div id="connect-msg" class="connect-msg">Connecting to arena…</div>
+    </div>
+  </main>
+
+  <main id="view-lobby" class="view hidden">
+    <div class="lobby-bar">
+      <div class="lobby-bar-left">
+        <span class="brand-sm">🔥 EMBERFALL</span>
+        <span id="lobby-room-tag" class="room-tag">----</span>
+      </div>
+      <button id="btn-practice" class="mini-btn">🎮 Warm-Up Pad</button>
+    </div>
+
+    <div class="lobby-content">
+      <div class="custom-card">
+        <div id="avatar-preview" class="avatar-preview"></div>
+        <input id="name-input" class="name-input" maxlength="10" autocomplete="off" spellcheck="false" placeholder="ARCHER">
+        <div class="picker-row">
+          <button id="hat-prev" class="arrow-btn" aria-label="Previous hat">◀</button>
+          <span id="hat-name" class="hat-name">Ranger Hood</span>
+          <button id="hat-next" class="arrow-btn" aria-label="Next hat">▶</button>
+        </div>
+        <div id="color-swatches" class="swatches"></div>
+      </div>
+
+      <div class="lobby-controls">
+        <button id="btn-ready" class="ready-btn">TAP WHEN READY</button>
+
+        <div id="vip-panel" class="vip-panel hidden">
+          <div class="vip-title">👑 HOST REMOTE</div>
+          <div class="vip-row">
+            <button id="vip-mode" class="vip-btn">Mode: Last Archer</button>
+            <button id="vip-arena" class="vip-btn">Arena: Rotate All</button>
+          </div>
+          <div class="vip-row">
+            <button id="vip-add-bot" class="vip-btn">🤖 + Bot</button>
+            <button id="vip-rem-bot" class="vip-btn">− Bot</button>
+          </div>
+          <button id="vip-start" class="primary-btn">START MATCH</button>
+        </div>
+
+        <div id="match-end-note" class="match-end-note hidden">
+          Match finished! Check the big screen for podium &amp; awards!
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-pad" class="view pad-view hidden">
+    <header class="pad-hud">
+      <div class="pad-hud-left">
+        <span id="pad-swatch" class="hud-swatch"></span>
+        <span id="pad-name" class="hud-name">ARCHER</span>
+        <span id="pad-score" class="hud-score">0</span>
+        <span id="pad-badges" class="hud-badges"></span>
+      </div>
+      <div id="pad-quiver" class="pad-quiver"></div>
+      <div class="pad-hud-right">
+        <button id="btn-back-custom" class="mini-btn hidden">⚙️</button>
+        <button id="btn-pad-fs" class="mini-btn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <div class="pad-body">
+      <div id="stick-zone" class="stick-zone">
+        <div class="stick-hint">MOVE &amp; AIM</div>
+        <div id="stick-base" class="stick-base"></div>
+        <div id="stick-knob" class="stick-knob"></div>
+      </div>
+
+      <div id="action-zone" class="action-zone">
+        <button id="btn-dash" class="act-btn dash-btn" type="button">
+          <span class="act-label">DASH</span>
+          <span class="act-sub">CATCH</span>
+        </button>
+
+        <div class="primary-acts">
+          <button id="btn-shoot" class="act-btn shoot-btn" type="button">
+            <span class="act-label">SHOOT</span>
+            <span class="act-sub">HOLD AIM</span>
+          </button>
+          <button id="btn-jump" class="act-btn jump-btn" type="button">
+            <span class="act-label">JUMP</span>
+            <span class="act-sub">WALL</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dead-overlay" class="dead-overlay hidden">
+      <div class="dead-card">
+        <div class="dead-title">💀 ELIMINATED</div>
+        <div class="dead-sub">Tap to cheer on the big screen!</div>
+        <div id="reaction-row" class="reaction-row"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/games/emberfall/controller/controller.js"></script>
+</body>
+</html>

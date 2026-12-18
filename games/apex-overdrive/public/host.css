@@ -1,0 +1,70 @@
+/* Apex Overdrive neon synthwave theme overrides & racing HUD pills */
+
+:root {
+  --theme-panel-border: rgba(0, 229, 255, 0.2);
+  --theme-accent: #00e5ff;
+  --theme-accent-2: #ff4db8;
+  --theme-accent-soft: rgba(0, 229, 255, 0.26);
+  --theme-accent-glow: rgba(0, 229, 255, 0.38);
+  --theme-btn-text: #08121f;
+  --theme-logo-grad: linear-gradient(180deg, #ffffff 0%, #00e5ff 52%, #ff4db8 100%);
+  --theme-cta-grad: linear-gradient(135deg, #5ef6ff 0%, #00e5ff 45%, #ff4db8 100%);
+  --theme-title-style: italic;
+  --theme-hint-bg: rgba(0, 52, 72, 0.72);
+  --theme-hint-border: rgba(0, 229, 255, 0.4);
+  --theme-hint-color: #9ff7ff;
+  --theme-kb-bg: rgba(0, 229, 255, 0.12);
+  --theme-kb-border: rgba(0, 229, 255, 0.32);
+  --theme-kb-color: #b7ebff;
+}
+
+.rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 12, 26, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rank-pill.dead {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.rank-pill .pos {
+  color: #00e5ff;
+  font-weight: 900;
+}
+
+.rank-pill .swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.rank-pill .meta {
+  color: #ffbe0b;
+  font-weight: 900;
+}
+
+.alert-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 46, 85, 0.25);
+  border: 1.5px solid #ff2e55;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(8px);
+}
+
+.alert-pill.urgent {
+  background: #ff2e55;
+  box-shadow: 0 0 20px rgba(255, 46, 85, 0.75);
+}

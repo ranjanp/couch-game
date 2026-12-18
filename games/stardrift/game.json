@@ -1,0 +1,13 @@
+{
+  "id": "stardrift",
+  "name": "Stardrift",
+  "order": 3,
+  "icon": "🚀",
+  "genre": "Zero-G Orbital Dogfight & Co-Op Boss Raid",
+  "description": "Zero-G starfighter battles with pilot ejection, gravity wells, wormhole trickshots, Star Heist mining, and a Co-Op Dreadnought Boss Raid!",
+  "accent": "#c77dff",
+  "accent2": "#38f3ff",
+  "maxPlayers": 8,
+  "playersLabel": "1–8 Pilots + Co-Op",
+  "tags": ["Pilot Ejection", "Black Holes", "Co-Op Boss", "4 Sectors"]
+}

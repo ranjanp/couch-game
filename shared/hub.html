@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Couch Phone Arcade · Game Hub</title>
+  <link rel="stylesheet" href="/shared/hub.css">
+</head>
+<body>
+  <div class="hub-wrap">
+    <header class="hub-header">
+      <div class="hub-badge">ONE SHARED SCREEN · PHONES AS CONTROLLERS</div>
+      <h1>COUCH PHONE ARCADE</h1>
+      <p>Pick a game on this screen — friends join from their phone browser with zero downloads.</p>
+    </header>
+
+    <section id="game-grid" class="game-grid"></section>
+
+    <footer class="hub-footer">
+      <span>Tip: You can also boot straight into any game with <b>npm run emberfall</b> or <b>npm run apex-overdrive</b>.</span>
+    </footer>
+  </div>
+
+  <script type="module">
+    const grid = document.getElementById("game-grid");
+    const res = await fetch("/api/games");
+    const { games } = await res.json();
+
+    grid.replaceChildren(...games.map((g) => {
+      const card = document.createElement("a");
+      card.className = "game-card";
+      card.href = `/play/${g.id}`;
+      card.style.setProperty("--card-accent", g.accent || "#00e5ff");
+      card.style.setProperty("--card-accent-2", g.accent2 || g.accent || "#ff7a29");
+
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="card-icon">${g.icon || "🎮"}</span>
+          <span class="card-players">${g.playersLabel || `1–${g.maxPlayers || 8} Players`}</span>
+        </div>
+        <h2 class="card-title"></h2>
+        <div class="card-genre"></div>
+        <p class="card-desc"></p>
+        <div class="card-tags"></div>
+        <div class="card-cta">PLAY NOW →</div>
+      `;
+      card.querySelector(".card-title").textContent = g.name;
+      card.querySelector(".card-genre").textContent = g.genre || "";
+      card.querySelector(".card-desc").textContent = g.description || "";
+      const tagsEl = card.querySelector(".card-tags");
+      for (const tag of g.tags || []) {
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = tag;
+        tagsEl.append(span);
+      }
+      return card;
+    }));
+  </script>
+</body>
+</html>

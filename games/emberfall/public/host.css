@@ -1,0 +1,44 @@
+/* Emberfall host theme overrides & archery HUD pills */
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 13, 25, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 800;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.score-pill.dead {
+  opacity: 0.45;
+}
+
+.score-pill .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.score-pill .pts {
+  color: #ffd43b;
+  font-size: 15px;
+  min-width: 16px;
+  text-align: right;
+}
+
+.timer-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 77, 90, 0.22);
+  border: 1.5px solid rgba(255, 77, 90, 0.6);
+  color: #fff;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}

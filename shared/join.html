@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Join Couch Phone Arcade</title>
+  <link rel="stylesheet" href="/shared/controller-base.css">
+</head>
+<body>
+  <main id="view-join" class="view">
+    <div class="join-card">
+      <div class="brand">🎮 JOIN GAME</div>
+      <p id="join-error" class="error-msg hidden"></p>
+      <label class="field-label" for="code-input">ENTER 4-LETTER ROOM CODE</label>
+      <input id="code-input" class="code-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+      <button id="btn-join-room" class="primary-btn">JOIN ROOM</button>
+    </div>
+  </main>
+
+  <script type="module">
+    const codeInput = document.getElementById("code-input");
+    const joinBtn = document.getElementById("btn-join-room");
+    const errorEl = document.getElementById("join-error");
+
+    const pathMatch = location.pathname.match(/^\/([a-z]{4})\/?$/i);
+    if (pathMatch) {
+      const bad = pathMatch[1].toUpperCase();
+      codeInput.value = bad;
+      errorEl.textContent = `Room "${bad}" not found — check the code on the big screen.`;
+      errorEl.classList.remove("hidden");
+    }
+
+    async function tryJoin() {
+      const code = codeInput.value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+      if (code.length !== 4) {
+        errorEl.textContent = "Please enter a 4-letter room code.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      errorEl.classList.add("hidden");
+      const res = await fetch(`/api/room/${code}`);
+      const info = await res.json();
+      if (!info.exists) {
+        errorEl.textContent = `Room "${code}" not found.`;
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      location.href = `/${code}`;
+    }
+
+    joinBtn.onclick = tryJoin;
+    codeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryJoin(); });
+    codeInput.focus();
+  </script>
+</body>
+</html>

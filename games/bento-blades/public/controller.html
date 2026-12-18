@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#181113">
+  <title>Bento Blades · Phone Controller</title>
+  <link rel="stylesheet" href="/shared/controller-base.css">
+  <link rel="stylesheet" href="/games/bento-blades/controller.css">
+</head>
+<body>
+  <!-- Join Room View -->
+  <section id="view-join" class="view">
+    <div class="join-card">
+      <div class="brand">🍱 BENTO BLADES</div>
+      <div class="field-label">ENTER 4-LETTER ROOM CODE</div>
+      <input id="code-input" class="code-input" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+      <p id="join-error" class="error-msg hidden"></p>
+      <button id="join-btn" class="primary-btn">JOIN TABLE →</button>
+    </div>
+  </section>
+
+  <!-- Connecting View -->
+  <section id="view-connecting" class="view hidden">
+    <div class="join-card">
+      <div class="brand">🍱 BENTO BLADES</div>
+      <div id="connect-msg" class="connect-msg">Connecting to kitchen...</div>
+    </div>
+  </section>
+
+  <!-- Lobby Customization & VIP Remote View -->
+  <section id="view-lobby" class="view hidden">
+    <header class="lobby-bar">
+      <div class="lobby-bar-left">
+        <span class="brand-sm">🍱 BENTO BLADES</span>
+        <span id="room-tag" class="room-tag">----</span>
+      </div>
+      <div class="lobby-bar-right">
+        <button id="btn-practice" class="mini-btn practice-btn">🔪 Warm-Up</button>
+        <button id="btn-fs-lobby" class="mini-btn" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <div class="lobby-content">
+      <!-- Fighter Customization Card -->
+      <div class="custom-card">
+        <div class="picker-row">
+          <button id="btn-prev-char" class="arrow-btn" aria-label="Previous food">◀</button>
+          <div id="food-preview" class="food-preview"></div>
+          <button id="btn-next-char" class="arrow-btn" aria-label="Next food">▶</button>
+        </div>
+        <div id="char-name" class="char-name">Maki Roll</div>
+        <input id="name-input" class="name-input" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME">
+        <div id="color-swatches" class="swatches"></div>
+      </div>
+
+      <!-- Ready, VIP Remote & Info -->
+      <div class="lobby-controls">
+        <button id="btn-ready" class="ready-btn">TAP WHEN READY</button>
+
+        <div id="vip-panel" class="vip-panel hidden">
+          <div class="vip-title">👑 VIP COUCH REMOTE</div>
+          <div class="vip-row">
+            <button id="vip-mode" class="vip-btn">Mode: Bento Brawl</button>
+            <button id="vip-arena" class="vip-btn">Arena: Rotate</button>
+          </div>
+          <div class="vip-row">
+            <button id="vip-rem-bot" class="vip-btn">− Bot</button>
+            <button id="vip-add-bot" class="vip-btn">+ AI Bot (<span id="vip-bots">0</span>)</button>
+          </div>
+          <button id="vip-start" class="primary-btn">START CHOPPING →</button>
+        </div>
+
+        <div id="guest-panel" class="guest-panel">
+          <div id="guest-info" class="guest-info">Waiting for host to start...</div>
+          <div id="lobby-reactions" class="reaction-row"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Gameplay Multi-Touch Pad -->
+  <section id="view-pad" class="view pad-view hidden">
+    <header class="pad-bar">
+      <div class="pad-id">
+        <span id="pad-avatar" class="pad-avatar"></span>
+        <div>
+          <div id="pad-name" class="pad-name">MAKI</div>
+          <div id="pad-score" class="pad-score">0 pts</div>
+        </div>
+      </div>
+
+      <div id="pad-powers" class="pad-powers" aria-label="Active power-ups"></div>
+
+      <div class="pad-tools">
+        <button id="btn-back-lobby" class="mini-btn hidden">← Customize</button>
+        <button id="btn-vip-pause" class="mini-btn hidden" aria-label="Pause">⏸</button>
+        <button id="btn-fs-pad" class="mini-btn" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <div class="pad-arena">
+      <!-- Left: Floating Analog Stick -->
+      <div id="stick-zone" class="stick-zone">
+        <div class="stick-hint">
+          <div class="stick-ring"></div>
+          <span>MOVE &amp; AIM</span>
+        </div>
+        <div id="stick-base" class="stick-base"></div>
+        <div id="stick-knob" class="stick-knob"></div>
+      </div>
+
+      <!-- Right: Ergonomic Action Cluster -->
+      <div class="btn-cluster">
+        <button id="btn-dash" class="act-btn dash-btn">
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-bg" cx="50" cy="50" r="45"/>
+            <circle id="dash-ring" class="ring-fg" cx="50" cy="50" r="45"/>
+          </svg>
+          <span class="act-label">DASH</span>
+          <span id="dash-sub" class="act-sub">DODGE</span>
+        </button>
+
+        <button id="btn-act" class="act-btn slash-btn">
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-bg" cx="50" cy="50" r="45"/>
+            <circle id="charge-ring" class="ring-fg" cx="50" cy="50" r="45"/>
+          </svg>
+          <span id="act-label" class="act-label">SLASH</span>
+          <span id="act-sub" class="act-sub">HOLD TO THROW</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Eliminated / Co-Op Revive / Match-End Overlay -->
+    <div id="dead-overlay" class="dead-overlay hidden">
+      <div class="dead-card">
+        <div id="dead-title" class="dead-title">SLICED IN HALF!</div>
+        <div id="dead-sub" class="dead-sub">Launch reactions onto the big screen while the round finishes!</div>
+        <button id="btn-sos" class="sos-btn hidden">🆘 PING TEAMMATES TO RE-PLATE!</button>
+        <div id="pad-reactions" class="reaction-row"></div>
+        <div id="end-vip-row" class="end-vip-row hidden">
+          <button id="btn-end-lobby" class="vip-btn">Lobby</button>
+          <button id="btn-end-rematch" class="primary-btn">REMATCH →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/games/bento-blades/controller/controller.js"></script>
+</body>
+</html>

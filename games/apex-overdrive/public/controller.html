@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#080b18">
+  <title>Apex Overdrive Cockpit</title>
+  <link rel="stylesheet" href="/shared/controller-base.css">
+  <link rel="stylesheet" href="/games/apex-overdrive/controller.css">
+</head>
+<body>
+  <main id="view-join" class="view hidden">
+    <div class="join-card">
+      <div class="brand">🏁 APEX OVERDRIVE</div>
+      <p id="join-error" class="error-msg hidden"></p>
+      <label class="field-label" for="code-input">ENTER 4-LETTER ROOM CODE</label>
+      <input id="code-input" class="code-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+      <button id="btn-join-room" class="primary-btn">JOIN CIRCUIT</button>
+    </div>
+  </main>
+
+  <main id="view-connecting" class="view">
+    <div class="join-card">
+      <div class="brand">🏁 APEX OVERDRIVE</div>
+      <div id="connect-msg" class="connect-msg">Connecting to pit lane…</div>
+    </div>
+  </main>
+
+  <main id="view-lobby" class="view hidden">
+    <div class="lobby-bar">
+      <div class="lobby-bar-left">
+        <span class="brand-sm">🏁 GARAGE</span>
+        <span id="lobby-room-tag" class="room-tag">----</span>
+      </div>
+      <button id="btn-practice" class="mini-btn">🏎️ Test Drive</button>
+    </div>
+
+    <div class="lobby-content">
+      <div class="custom-card">
+        <div id="car-preview" class="car-preview"></div>
+        <input id="name-input" class="name-input" maxlength="10" autocomplete="off" spellcheck="false" placeholder="DRIVER">
+        <div class="picker-row">
+          <button id="model-prev" class="arrow-btn" aria-label="Previous car">◀</button>
+          <div class="model-info">
+            <div id="model-name" class="model-name">GT Coupe</div>
+            <div id="model-desc" class="model-desc">Balanced apex drifter</div>
+          </div>
+          <button id="model-next" class="arrow-btn" aria-label="Next car">▶</button>
+        </div>
+        <div id="color-swatches" class="swatches"></div>
+      </div>
+
+      <div class="lobby-controls">
+        <button id="btn-ready" class="ready-btn">TAP WHEN READY</button>
+
+        <div id="vip-panel" class="vip-panel hidden">
+          <div class="vip-title">👑 RACE DIRECTOR REMOTE</div>
+          <div class="vip-row">
+            <button id="vip-mode" class="vip-btn">Mode: Grand Prix</button>
+            <button id="vip-track" class="vip-btn">Track: Neon Speedway</button>
+          </div>
+          <div class="vip-row">
+            <button id="vip-add-bot" class="vip-btn">🤖 + AI</button>
+            <button id="vip-rem-bot" class="vip-btn">− AI</button>
+          </div>
+          <button id="vip-start" class="primary-btn">START RACE</button>
+        </div>
+
+        <div id="match-end-note" class="match-end-note hidden">
+          Checkered flag! View podium &amp; awards on the big screen!
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-pad" class="view pad-view hidden">
+    <header class="cockpit-hud">
+      <div class="hud-left">
+        <span id="hud-rank" class="rank-badge">1ST</span>
+        <div class="driver-meta">
+          <span id="hud-name" class="driver-name">APEX</span>
+          <span id="hud-lap" class="driver-lap">LAP 1/4</span>
+        </div>
+      </div>
+
+      <div class="speed-cluster">
+        <div class="speed-readout"><span id="hud-speed">0</span> <small>KM/H</small></div>
+        <div class="rpm-bar"><div id="rpm-fill" class="rpm-fill"></div></div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-steer-mode" class="mini-btn" title="Switch steering style">◀▶ PAD</button>
+        <button id="btn-back-garage" class="mini-btn hidden">⚙️</button>
+        <button id="btn-pad-fs" class="mini-btn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <div class="cockpit-body">
+      <div id="steer-deck" class="steer-deck">
+        <div id="arcade-paddles" class="arcade-paddles">
+          <div id="pad-left" class="steer-half left">
+            <span class="steer-arrow">◀</span>
+            <span class="steer-lbl">LEFT</span>
+          </div>
+          <div class="steer-divider"></div>
+          <div id="pad-right" class="steer-half right">
+            <span class="steer-arrow">▶</span>
+            <span class="steer-lbl">RIGHT</span>
+          </div>
+        </div>
+
+        <div id="stick-zone" class="stick-zone hidden">
+          <div class="stick-hint">POINT DIRECTION</div>
+          <div id="stick-base" class="stick-base"></div>
+          <div id="stick-knob" class="stick-knob"></div>
+        </div>
+      </div>
+
+      <div class="pedal-deck">
+        <div class="top-pedals">
+          <button id="btn-item" class="act-btn item-btn empty" type="button">
+            <span id="item-icon" class="item-icon">?</span>
+            <span id="item-label" class="act-sub">NO ITEM</span>
+          </button>
+
+          <button id="btn-drift" class="act-btn drift-btn" type="button">
+            <span class="act-label">DRIFT</span>
+            <span id="drift-sub" class="act-sub">HOLD · BOOST</span>
+          </button>
+        </div>
+
+        <button id="btn-brake" class="brake-btn" type="button">BRAKE / REVERSE</button>
+      </div>
+    </div>
+
+    <div id="dead-overlay" class="dead-overlay hidden">
+      <div class="dead-card">
+        <div id="dead-title" class="dead-title">💥 KNOCKED OUT</div>
+        <div class="dead-sub">Tap to cheer on the big screen!</div>
+        <div id="reaction-row" class="reaction-row"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/games/apex-overdrive/controller/controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+/* Bento Blades Mobile-First Tactile Controller Theme (Landscape & Portrait) */
+
+:root {
+  --ui-accent: #ffc83d;
+  --ui-cta-grad: linear-gradient(135deg, #ffe074 0%, #ff9b42 48%, #ff5a6e 100%);
+  --ui-cta-text: #1c1012;
+  --ui-join-bg: radial-gradient(circle at 50% 25%, #341d21 0%, #140e10 100%);
+}
+
+body {
+  background: #140e10;
+}
+
+.lobby-bar-right {
+  display: flex;
+  gap: 6px;
+}
+
+.practice-btn {
+  border-color: rgba(255, 200, 61, 0.45);
+  background: rgba(255, 200, 61, 0.14);
+  color: #ffe285;
+}
+
+.food-preview {
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+}
+
+.char-name {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+.guest-panel {
+  background: rgba(22, 15, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guest-info {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(244, 236, 232, 0.78);
+}
+
+/* --- Active Gameplay Pad --- */
+
+.pad-view {
+  background:
+    radial-gradient(circle at 12% 62%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 88% 62%, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 46%),
+    #140e11;
+}
+
+.pad-bar {
+  height: 50px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(16, 11, 14, 0.88);
+  border-bottom: 1px solid rgba(255, 200, 130, 0.16);
+  flex-shrink: 0;
+}
+
+.pad-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pad-avatar {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pad-name {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--accent-light);
+  line-height: 1.1;
+}
+
+.pad-score {
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffc83d;
+}
+
+.pad-powers {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.pow-pill.empty {
+  width: 26px;
+  height: 24px;
+  justify-content: center;
+  opacity: 0.24;
+  border-style: dashed;
+}
+
+.pad-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.pad-arena {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  min-height: 0;
+  position: relative;
+}
+
+.stick-zone {
+  width: 100%;
+  height: 100%;
+}
+
+.stick-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.stick-ring {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  border: 2.5px dashed var(--accent-light);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+}
+
+.stick-hint span {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+/* Ergonomic Action Button Cluster */
+
+.btn-cluster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 18px 18px 6px;
+}
+
+.act-btn {
+  position: relative;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.ring-svg {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 5;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: #ffc83d;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 0.06s linear;
+}
+
+.dash-btn {
+  width: clamp(92px, 21vmin, 118px);
+  height: clamp(92px, 21vmin, 118px);
+  align-self: flex-start;
+  margin-top: 12px;
+  background: radial-gradient(circle at 35% 30%, #37c7ff 0%, #1c6ea4 100%);
+  border-color: rgba(157, 240, 255, 0.65);
+  box-shadow: 0 10px 26px rgba(30, 212, 245, 0.32);
+}
+
+.dash-btn.ghost {
+  background: radial-gradient(circle at 35% 30%, #5ff7ae 0%, #198c57 100%);
+  border-color: #a8ffda;
+  box-shadow: 0 10px 28px rgba(78, 245, 163, 0.42);
+}
+
+.dash-btn.cooling {
+  opacity: 0.62;
+  filter: saturate(0.5);
+}
+
+.dash-btn .ring-fg {
+  stroke: #8cf2ff;
+}
+
+.slash-btn {
+  width: clamp(134px, 31vmin, 170px);
+  height: clamp(134px, 31vmin, 170px);
+  align-self: flex-end;
+  margin-bottom: 10px;
+  background: radial-gradient(circle at 35% 28%, var(--accent-light) 0%, var(--accent) 56%, color-mix(in srgb, var(--accent) 60%, #12080a) 100%);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 14px 36px var(--accent-glow);
+}
+
+.slash-btn.recall {
+  background: radial-gradient(circle at 35% 28%, #fff4b8 0%, #ffc83d 55%, #d97a16 100%);
+  color: #1c1008;
+  border-color: #fff6cf;
+  box-shadow: 0 0 38px rgba(255, 200, 61, 0.65);
+  animation: pulseRecall 0.85s ease-in-out infinite;
+}
+
+.slash-btn.bomb {
+  background: radial-gradient(circle at 35% 28%, #ffe38a 0%, #ff5a36 58%, #9e1b1b 100%);
+  border-color: #ffe38a;
+  box-shadow: 0 0 40px rgba(255, 90, 54, 0.72);
+}
+
+.slash-btn.frozen {
+  background: radial-gradient(circle at 35% 28%, #d4f8ff 0%, #4de2ff 65%, #1d6c8a 100%);
+  color: #0b2430;
+}
+
+@keyframes pulseRecall {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+/* Co-Op SOS & Match End Buttons */
+
+.sos-btn {
+  border: 2px solid #9bf7bf;
+  background: linear-gradient(135deg, #34d878 0%, #189e55 100%);
+  color: #072112;
+  font: 900 15px/1 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  padding: 14px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(52, 216, 120, 0.45);
+}
+
+.end-vip-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.end-vip-row .primary-btn {
+  flex: 1.5;
+}
+
+/* Portrait Phone Orientation — effortless vertical two-thumb hold! */
+@media (orientation: portrait) {
+  .pad-arena {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1.1fr;
+  }
+
+  .btn-cluster {
+    order: 1;
+    padding: 14px 18px 6px;
+    justify-content: space-around;
+  }
+
+  .stick-zone {
+    order: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dash-btn, .slash-btn {
+    align-self: center;
+    margin: 0;
+  }
+}

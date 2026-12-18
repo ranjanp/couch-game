@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Controller</title>
+  <style>
+    html, body {
+      margin: 0; height: 100%; overflow: hidden; background: #141824; color: #fff; font-family: system-ui, sans-serif;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    #status { position: fixed; top: 0; left: 0; right: 0; padding: 6px; text-align: center; font-weight: 700; background: rgba(0, 0, 0, .5); pointer-events: none; }
+    #pad { display: flex; height: 100%; }
+    #stick { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; color: rgba(0, 0, 0, .45); font-weight: 700; }
+    #knob { position: absolute; width: 90px; height: 90px; margin: -45px; border-radius: 50%; background: rgba(0, 0, 0, .4); display: none; pointer-events: none; }
+    #buttons { flex: 1; display: flex; gap: 12px; padding: 44px 12px 12px; }
+    button { flex: 1; border: 0; border-radius: 16px; font: 700 22px system-ui, sans-serif; color: #fff; background: rgba(0, 0, 0, .35); touch-action: none; }
+    button.down { background: rgba(0, 0, 0, .65); }
+  </style>
+</head>
+<body>
+  <div id="status">Connecting…</div>
+  <div id="pad">
+    <div id="stick">MOVE / AIM<div id="knob"></div></div>
+    <div id="buttons"><button id="shoot">SHOOT</button><button id="jump">JUMP</button></div>
+  </div>
+  <script src="/games/prototype/controller.js"></script>
+</body>
+</html>

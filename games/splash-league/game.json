@@ -1,0 +1,13 @@
+{
+  "id": "splash-league",
+  "name": "Splash League",
+  "order": 4,
+  "icon": "\ud83c\udfd6\ufe0f",
+  "genre": "Pool Sports & Co-Op Rescue",
+  "description": "Dash in an inflatable ring, steal the beach ball and bank a shot past your friends. Or team up to rescue a pool full of ducklings!",
+  "accent": "#40edbb",
+  "accent2": "#ff7569",
+  "maxPlayers": 8,
+  "playersLabel": "1–8 Swimmers + AI",
+  "tags": ["Pool Ball", "Keep Away", "Duck Rescue", "4 Pools"]
+}

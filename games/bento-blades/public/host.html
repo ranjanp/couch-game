@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bento Blades · Couch Phone Arcade</title>
+  <link rel="stylesheet" href="/shared/host-base.css">
+  <link rel="stylesheet" href="/games/bento-blades/host.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- Compact Top HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <div class="brand-mini">🍱 BENTO BLADES</div>
+        <button id="hud-join-pill" class="pill-btn" title="Show room QR code">
+          <span class="dot"></span>
+          <span id="hud-url">opening room...</span>
+        </button>
+      </div>
+
+      <div id="hud-center" class="hud-center">
+        <div id="hud-scores" class="hud-scores"></div>
+        <div id="hud-timer" class="hud-timer hidden"></div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-pause" class="icon-btn hidden" title="Pause match (P)">⏸</button>
+        <button id="btn-lobby" class="pill-btn hidden" title="Return to lobby">Lobby</button>
+        <button id="btn-mute" class="icon-btn" title="Mute audio">🔊</button>
+        <button id="btn-music" class="icon-btn" title="Toggle music">🎵</button>
+        <button id="btn-fullscreen" class="icon-btn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- Co-Op Boss HP Bar -->
+    <div id="boss-bar" class="boss-bar hidden">
+      <div class="boss-meta">
+        <span id="boss-title">IRON SKILLET</span>
+        <span id="boss-wave">WAVE 3 / 5</span>
+      </div>
+      <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+    </div>
+
+    <!-- Live Warm-Up Lobby Overlay -->
+    <section id="lobby-overlay" class="overlay">
+      <div class="lobby-shell">
+        <div class="lobby-header">
+          <div class="logo-wrap">
+            <h1>BENTO BLADES</h1>
+            <p class="tagline">Curved Boomerangs · Stackable Spices · Sliced-In-Half Food Physics</p>
+          </div>
+          <div class="live-hint">🔪 Live warm-up tabletop! Move, slash, hold to curve-throw &amp; recall!</div>
+        </div>
+
+        <div class="lobby-grid">
+          <!-- Left: Phone Join Panel -->
+          <div class="panel join-panel">
+            <div>
+              <div class="panel-label">JOIN ON YOUR PHONE (ZERO DOWNLOADS)</div>
+              <div class="qr-row">
+                <div id="qr-box" class="qr-box"></div>
+                <div class="join-details">
+                  <div id="room-code" class="room-code">----</div>
+                  <div id="room-url" class="room-url">Connecting...</div>
+                  <div class="join-tip">Scan the QR or type the link on any phone on this Wi-Fi. Player 1 gets the VIP Couch Remote!</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button id="btn-kb-player" class="sec-btn">⌨️ Add Keyboard Snack</button>
+              <div class="bot-controls">
+                <button id="btn-add-bot" class="sec-btn">+ AI Bot</button>
+                <button id="btn-rem-bot" class="sec-btn">− Bot</button>
+              </div>
+            </div>
+            <div id="kb-hint" class="kb-hint hidden">
+              <b>Keyboard Controls:</b> <b>WASD / Arrows</b> move &amp; aim · <b>Space / J</b> tap Slash or hold Curved Throw (tap again to Recall!) · <b>Shift / K</b> Dash
+            </div>
+          </div>
+
+          <!-- Right: Mode, Kitchen & Roster -->
+          <div class="panel setup-panel">
+            <div>
+              <div class="panel-label">GAME MODE</div>
+              <div id="mode-pills" class="choice-row wrap"></div>
+              <div id="mode-desc" class="mode-desc"></div>
+            </div>
+
+            <div>
+              <div class="panel-label">KITCHEN ARENA</div>
+              <div id="arena-pills" class="choice-row wrap"></div>
+              <div id="arena-desc" class="mode-desc"></div>
+            </div>
+
+            <div>
+              <div class="panel-label">SNACK SQUAD (<span id="player-count">0</span> / 8)</div>
+              <div id="roster-list" class="roster-list"></div>
+            </div>
+
+            <button id="btn-start" class="start-btn">START CHOPPING →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-Match Podium & Awards -->
+    <section id="podium-overlay" class="overlay hidden">
+      <div class="podium-shell">
+        <div class="champion-banner">
+          <div id="champ-crown" class="champ-crown">👑</div>
+          <div id="champ-sub" class="champ-sub">GOLDEN CHOPSTICKS CHAMPION</div>
+          <h2 id="champ-name">MAKI</h2>
+        </div>
+
+        <div class="podium-grid">
+          <div class="panel">
+            <div class="panel-label">FINAL STANDINGS</div>
+            <div id="standings-list" class="standings-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-label">KITCHEN AWARDS</div>
+            <div id="awards-list" class="awards-list"></div>
+          </div>
+        </div>
+
+        <div class="podium-actions">
+          <button id="btn-podium-lobby" class="sec-btn">Back to Lobby</button>
+          <button id="btn-rematch" class="start-btn">REMATCH →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="panel-label">MATCH PAUSED</div>
+        <div class="pause-title">🔪 KITCHEN BREAK</div>
+        <div class="pause-actions">
+          <button id="btn-resume" class="start-btn">RESUME</button>
+          <button id="btn-pause-lobby" class="sec-btn">Return to Lobby</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mid-match QR Modal -->
+    <div id="qr-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="panel-label">SCAN TO JOIN ROOM</div>
+        <div id="modal-qr" class="qr-box lg"></div>
+        <div id="modal-url" class="room-url"></div>
+        <button id="btn-close-qr" class="sec-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/games/bento-blades/host/main.js"></script>
+</body>
+</html>

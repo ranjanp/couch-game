@@ -1,0 +1,14 @@
+{
+  "id": "bento-blades",
+  "name": "Bento Blades",
+  "order": 5,
+  "icon": "🍱",
+  "genre": "Boomerang Food Arena & Co-Op Kitchen Raid",
+  "description": "Slice friends in half as adorable food warriors with curving boomerangs, telekinetic recalls, stackable wild power-ups, 5 interactive kitchens, and a Co-Op Chef's Rush!",
+  "accent": "#ff5a6e",
+  "accent2": "#ffc83d",
+  "maxPlayers": 8,
+  "reconnectGraceMs": 90000,
+  "playersLabel": "1–8 Snacks + Co-Op",
+  "tags": ["Curved Blades", "Stackable Powers", "Food Physics", "5 Kitchens", "Co-Op Rush"]
+}

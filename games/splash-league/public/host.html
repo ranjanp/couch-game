@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Splash League | Couch Phone Arcade</title>
+  <link rel="icon" href="/games/splash-league/logo.svg">
+  <link rel="stylesheet" href="/shared/host-base.css">
+  <link rel="stylesheet" href="/games/splash-league/shared/style.css">
+  <link rel="stylesheet" href="/games/splash-league/host.css">
+</head>
+<body data-phase="lobby">
+  <header id="hud">
+    <div class="hud-left">
+      <button id="hud-join-pill" class="control hidden" data-icon="qr-code" title="Room QR code"><span id="mini-code"></span></button>
+    </div>
+    <div class="hud-right">
+      <button id="pause" class="round hidden" data-icon="pause" title="Pause" aria-label="Pause"></button>
+      <button id="btn-mute" class="round" data-icon="volume-2" title="Mute audio" aria-label="Mute audio"></button>
+      <button id="btn-music" class="round" data-icon="music" title="Music" aria-label="Music" aria-pressed="true"></button>
+      <button id="btn-fullscreen" class="round" data-icon="maximize" title="Full screen" aria-label="Full screen"></button>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="game" width="1280" height="720" aria-label="Splash League pool"></canvas>
+    <section id="lobby">
+      <div id="splash-area">
+        <h1><img src="/games/splash-league/logo.svg" alt="Splash League"></h1>
+        <div id="crew">
+          <div class="crew-label" data-icon="users"><span>Swimmers</span><span><span id="count">0</span>/8</span></div>
+          <div class="roster-list" id="roster"></div>
+        </div>
+      </div>
+      <section class="paper station" aria-label="Match setup">
+        <div class="join">
+          <button id="qr-box" class="qr-box" title="Enlarge QR code" aria-label="Enlarge room QR code"></button>
+          <div class="join-details">
+            <div class="caption" data-icon="smartphone">Room code</div>
+            <div id="room-code" aria-live="polite">----</div>
+            <div id="room-url">Connecting...</div>
+          </div>
+        </div>
+        <div class="option">
+          <div class="caption">Game mode <small id="objective"></small></div>
+          <div id="modes" role="group" aria-label="Game mode"></div>
+        </div>
+        <div class="option">
+          <div class="caption">Pool <small id="pool-number"></small></div>
+          <div class="stepper pool-select">
+            <button id="prev-pool" class="round" data-icon="chevron-left" title="Previous pool" aria-label="Previous pool"></button>
+            <div class="location"><div id="pool-preview"></div><div><div id="pool-name"></div><div id="pool-feature"></div></div></div>
+            <button id="next-pool" class="round" data-icon="chevron-right" title="Next pool" aria-label="Next pool"></button>
+          </div>
+        </div>
+        <div class="room-players">
+          <button id="btn-kb-player" class="control" title="Keyboard player: WASD or arrows to swim, Space for action, Shift to dash">Keyboard</button>
+          <div class="stepper">
+            <span class="bots" data-icon="bot">Bots</span>
+            <button id="btn-rem-bot" class="round" data-icon="minus" aria-label="Remove bot" title="Remove bot"></button>
+            <output id="bot-count">0</output>
+            <button id="btn-add-bot" class="round" data-icon="plus" aria-label="Add bot" title="Add bot"></button>
+          </div>
+        </div>
+        <button id="btn-start" class="cta" data-icon="play">Start Match</button>
+      </section>
+    </section>
+    <section id="podium" class="overlay hidden">
+      <div class="paper results">
+        <div class="caption" id="summary"></div>
+        <h2 id="result"></h2>
+        <div class="podium-grid">
+          <div id="standings" class="standings-list"></div>
+          <div id="awards" class="awards-list"></div>
+        </div>
+        <div class="end-actions">
+          <button id="btn-podium-lobby" class="control" data-icon="house">Lobby</button>
+          <button id="btn-rematch" class="cta" data-icon="rotate-ccw">Rematch</button>
+        </div>
+      </div>
+    </section>
+    <section id="pause-menu" class="modal hidden">
+      <div class="paper dialog"><h2>Paused</h2>
+        <button id="resume" class="cta" data-icon="play">Resume</button>
+        <button id="btn-lobby" class="control" data-icon="house">Back to lobby</button>
+      </div>
+    </section>
+    <section id="qr-modal" class="modal hidden">
+      <div class="paper dialog">
+        <button id="btn-close-qr" class="round" data-icon="x" title="Close" aria-label="Close QR code"></button>
+        <h2 id="modal-code"></h2>
+        <div id="modal-qr" class="qr-box lg"></div><div id="modal-url"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/games/splash-league/host/main.js"></script>
+</body>
+</html>

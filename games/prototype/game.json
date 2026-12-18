@@ -1,0 +1,14 @@
+{
+  "id": "prototype",
+  "name": "Phone Arena (Classic Prototype)",
+  "order": 99,
+  "icon": "🏹",
+  "genre": "Minimalist Archery Prototype",
+  "description": "The original minimalist 1-file TowerFall proof-of-concept that kicked everything off.",
+  "accent": "#69db7c",
+  "accent2": "#4dabf7",
+  "maxPlayers": 8,
+  "reconnectGraceMs": 0,
+  "playersLabel": "1–8 Players",
+  "tags": ["Original Prototype", "Minimalist"]
+}
